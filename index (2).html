@@ -1,0 +1,1379 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clínica Vitta — Saúde e Bem-Estar | Atendimento Particular</title>
+  <meta name="description" content="Clínica Vitta — Saúde e Bem-Estar. Consultório particular de alto padrão com atendimento humanizado, pontualidade e cuidado integral." />
+  <meta name="theme-color" content="#0F4C5C" />
+
+  <!-- Pré-conexão com Google Fonts para carregamento rápido -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. VARIÁVEIS DE IDENTIDADE VISUAL (FÁCIL PERSONALIZAÇÃO)
+       ========================================================================== */
+    :root {
+      /* Paleta Principal */
+      --color-petrol: #0F4C5C;        /* Azul-petróleo sofisticado */
+      --color-petrol-dark: #09333E;   /* Azul-petróleo profundo para hover/contraste */
+      --color-petrol-light: #E6F0F2;  /* Azul-petróleo bem suave para badges/fundos */
+      --color-beige: #F7F4EF;         /* Bege claro acolhedor */
+      --color-beige-dark: #EDE7DD;    /* Bege areia para bordas sutis */
+      --color-sage: #7A9E8E;          /* Verde suave botânico */
+      --color-sage-light: #EEF4F1;    /* Verde suave translúcido */
+      --color-white: #FFFFFF;         /* Branco puro */
+
+      /* Tipografia e Textos */
+      --color-text: #1E292B;          /* Grafite escuro (leitura confortável) */
+      --color-text-muted: #58696D;    /* Cinza esverdeado para textos secundários */
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+      /* Espaçamentos, Bordas e Sombras */
+      --radius-sm: 10px;
+      --radius-md: 18px;
+      --radius-lg: 28px;
+      --shadow-soft: 0 12px 32px -8px rgba(15, 76, 92, 0.07);
+      --shadow-hover: 0 20px 40px -10px rgba(15, 76, 92, 0.14);
+      --transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      --container-max: 1180px;
+    }
+
+    /* ==========================================================================
+       2. RESET E BASE
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      color: var(--color-text);
+      background-color: var(--color-white);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* ==========================================================================
+       3. COMPONENTES GLOBAIS E TIPOGRAFIA
+       ========================================================================== */
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--color-petrol);
+      background-color: var(--color-petrol-light);
+      padding: 0.45rem 0.95rem;
+      border-radius: 999px;
+      margin-bottom: 1.15rem;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--color-sage);
+    }
+
+    h1, h2, h3 {
+      font-family: var(--font-serif);
+      font-weight: 600;
+      line-height: 1.15;
+      color: var(--color-petrol-dark);
+    }
+
+    h1 {
+      font-size: clamp(2.5rem, 4.5vw, 3.85rem);
+      letter-spacing: -0.01em;
+    }
+
+    h2 {
+      font-size: clamp(2rem, 3.5vw, 2.9rem);
+      margin-bottom: 1rem;
+    }
+
+    .section-subtitle {
+      font-size: 1.05rem;
+      color: var(--color-text-muted);
+      max-width: 600px;
+      font-weight: 400;
+    }
+
+    /* Botão Principal WhatsApp */
+    .btn-whatsapp {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      background-color: var(--color-petrol);
+      color: var(--color-white);
+      font-family: var(--font-sans);
+      font-weight: 500;
+      font-size: 0.98rem;
+      padding: 1rem 1.85rem;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      box-shadow: 0 10px 24px -6px rgba(15, 76, 92, 0.32);
+      transition: var(--transition);
+      cursor: pointer;
+    }
+
+    .btn-whatsapp:hover,
+    .btn-whatsapp:focus-visible {
+      background-color: var(--color-petrol-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 16px 30px -6px rgba(15, 76, 92, 0.42);
+      outline: none;
+    }
+
+    .btn-whatsapp svg {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+      flex-shrink: 0;
+    }
+
+    .btn-whatsapp-light {
+      background-color: var(--color-white);
+      color: var(--color-petrol-dark);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.14);
+    }
+
+    .btn-whatsapp-light:hover,
+    .btn-whatsapp-light:focus-visible {
+      background-color: var(--color-beige);
+      color: var(--color-petrol-dark);
+    }
+
+    /* Animação Suave de Entrada (IntersectionObserver) */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       SEÇÃO 1 — APRESENTAÇÃO PRINCIPAL (HERO) — SEM MENU SUPERIOR
+       ========================================================================== */
+    .hero {
+      position: relative;
+      background: linear-gradient(180deg, var(--color-beige) 0%, var(--color-white) 100%);
+      padding: 3.5rem 0 5.5rem;
+      overflow: hidden;
+    }
+
+    /* Marca discreta no topo sem links de navegação */
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 3rem;
+    }
+
+    .brand-logo-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background-color: var(--color-petrol);
+      color: var(--color-white);
+      display: grid;
+      place-items: center;
+    }
+
+    .brand-name {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--color-petrol-dark);
+      letter-spacing: 0.01em;
+    }
+
+    .brand-tagline {
+      font-size: 0.75rem;
+      color: var(--color-text-muted);
+      display: block;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-top: -2px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .hero-content p {
+      font-size: 1.12rem;
+      color: var(--color-text-muted);
+      margin: 1.5rem 0 2.25rem;
+      max-width: 520px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .hero-note {
+      font-size: 0.85rem;
+      color: var(--color-text-muted);
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .hero-note span {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--color-sage);
+      display: inline-block;
+    }
+
+    .hero-visual {
+      position: relative;
+    }
+
+    .hero-image-frame {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-hover);
+      border: 8px solid var(--color-white);
+      background-color: var(--color-beige-dark);
+    }
+
+    .hero-image-frame img {
+      width: 100%;
+      height: 520px;
+      object-fit: cover;
+    }
+
+    .hero-floating-badge {
+      position: absolute;
+      bottom: -18px;
+      left: -24px;
+      background-color: var(--color-white);
+      padding: 1.15rem 1.45rem;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-soft);
+      border: 1px solid var(--color-beige-dark);
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    .hero-floating-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background-color: var(--color-sage-light);
+      color: var(--color-petrol);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .hero-floating-badge strong {
+      display: block;
+      font-size: 0.92rem;
+      color: var(--color-petrol-dark);
+      font-weight: 600;
+    }
+
+    .hero-floating-badge span {
+      font-size: 0.8rem;
+      color: var(--color-text-muted);
+    }
+
+    /* ==========================================================================
+       SEÇÃO 2 — SOBRE O CONSULTÓRIO
+       ========================================================================== */
+    .about {
+      padding: 6rem 0;
+      background-color: var(--color-white);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 4.5rem;
+      align-items: center;
+    }
+
+    .about-image-wrap {
+      position: relative;
+    }
+
+    .about-image-wrap img {
+      width: 100%;
+      height: 460px;
+      object-fit: cover;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .about-accent-box {
+      position: absolute;
+      top: -18px;
+      right: -18px;
+      width: 110px;
+      height: 110px;
+      border-radius: var(--radius-md);
+      background-color: var(--color-sage-light);
+      z-index: -1;
+    }
+
+    .about-text p {
+      color: var(--color-text-muted);
+      margin-bottom: 1.25rem;
+      font-size: 1.02rem;
+    }
+
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.25rem;
+      margin-top: 2rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--color-beige-dark);
+    }
+
+    .pillar-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+
+    .pillar-dot {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background-color: var(--color-petrol-light);
+      color: var(--color-petrol);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .pillar-item h3 {
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--color-petrol-dark);
+      margin-bottom: 0.2rem;
+    }
+
+    .pillar-item p {
+      font-size: 0.86rem;
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    /* ==========================================================================
+       SEÇÃO 3 — ESPECIALIDADES E ATENDIMENTOS
+       ========================================================================== */
+    .specialties {
+      padding: 6rem 0;
+      background-color: var(--color-beige);
+      border-top: 1px solid var(--color-beige-dark);
+      border-bottom: 1px solid var(--color-beige-dark);
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 650px;
+      margin: 0 auto 3.75rem;
+    }
+
+    .section-header .section-subtitle {
+      margin: 0 auto;
+    }
+
+    .specialties-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.75rem;
+    }
+
+    .specialty-card {
+      background-color: var(--color-white);
+      border: 1px solid var(--color-beige-dark);
+      border-radius: var(--radius-md);
+      padding: 2.15rem 1.85rem;
+      box-shadow: var(--shadow-soft);
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .specialty-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--color-sage);
+    }
+
+    .specialty-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background-color: var(--color-petrol-light);
+      color: var(--color-petrol);
+      display: grid;
+      place-items: center;
+      margin-bottom: 1.4rem;
+      transition: var(--transition);
+    }
+
+    .specialty-card:hover .specialty-icon {
+      background-color: var(--color-petrol);
+      color: var(--color-white);
+    }
+
+    .specialty-card h3 {
+      font-size: 1.45rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .specialty-card p {
+      font-size: 0.94rem;
+      color: var(--color-text-muted);
+      line-height: 1.6;
+    }
+
+    /* ==========================================================================
+       SEÇÃO 4 — NOSSO PROFISSIONAL
+       ========================================================================== */
+    .doctor {
+      padding: 6.5rem 0;
+      background-color: var(--color-white);
+    }
+
+    .doctor-card {
+      background: linear-gradient(135deg, var(--color-beige) 0%, var(--color-sage-light) 100%);
+      border: 1px solid var(--color-beige-dark);
+      border-radius: var(--radius-lg);
+      padding: 3.5rem;
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 3.5rem;
+      align-items: center;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .doctor-photo {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 6px solid var(--color-white);
+      box-shadow: var(--shadow-soft);
+      background-color: var(--color-white);
+    }
+
+    .doctor-photo img {
+      width: 100%;
+      height: 390px;
+      object-fit: cover;
+      object-position: top center;
+    }
+
+    .doctor-crm {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--color-petrol);
+      background-color: var(--color-white);
+      border: 1px solid var(--color-beige-dark);
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+
+    .doctor-info h2 {
+      margin-bottom: 0.35rem;
+    }
+
+    .doctor-role {
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: var(--color-petrol);
+      margin-bottom: 1.35rem;
+      display: block;
+    }
+
+    .doctor-info p {
+      color: var(--color-text-muted);
+      font-size: 1rem;
+      margin-bottom: 1.75rem;
+      max-width: 600px;
+    }
+
+    /* ==========================================================================
+       SEÇÃO 5 — NOSSO ESPAÇO (GALERIA DO CONSULTÓRIO)
+       ========================================================================== */
+    .space {
+      padding: 5.5rem 0 6.5rem;
+      background-color: var(--color-white);
+    }
+
+    .space-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 1.5rem;
+    }
+
+    .space-stack {
+      display: grid;
+      grid-template-rows: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+
+    .space-item {
+      position: relative;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+      background-color: var(--color-beige);
+    }
+
+    .space-item.featured {
+      height: 500px;
+    }
+
+    .space-stack .space-item {
+      height: 238px;
+    }
+
+    .space-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .space-item:hover img {
+      transform: scale(1.04);
+    }
+
+    .space-caption {
+      position: absolute;
+      left: 1rem;
+      bottom: 1rem;
+      background-color: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(6px);
+      padding: 0.55rem 1rem;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--color-petrol-dark);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    }
+
+    /* ==========================================================================
+       SEÇÃO 6 — COMO AGENDAR (3 ETAPAS)
+       ========================================================================== */
+    .steps {
+      padding: 6rem 0;
+      background-color: var(--color-beige);
+      border-top: 1px solid var(--color-beige-dark);
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      position: relative;
+    }
+
+    .step-card {
+      background-color: var(--color-white);
+      border: 1px solid var(--color-beige-dark);
+      border-radius: var(--radius-md);
+      padding: 2.35rem 2rem;
+      box-shadow: var(--shadow-soft);
+      position: relative;
+    }
+
+    .step-number {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background-color: var(--color-petrol);
+      color: var(--color-white);
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      margin-bottom: 1.35rem;
+    }
+
+    .step-card h3 {
+      font-size: 1.4rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .step-card p {
+      font-size: 0.95rem;
+      color: var(--color-text-muted);
+    }
+
+    /* ==========================================================================
+       SEÇÃO 7 — CHAMADA FINAL (CTA)
+       ========================================================================== */
+    .cta-final {
+      padding: 5.5rem 0;
+      background-color: var(--color-beige);
+    }
+
+    .cta-banner {
+      background: linear-gradient(125deg, var(--color-petrol) 0%, var(--color-petrol-dark) 100%);
+      color: var(--color-white);
+      border-radius: var(--radius-lg);
+      padding: 4.25rem 3rem;
+      text-align: center;
+      box-shadow: var(--shadow-hover);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-banner::after {
+      content: "";
+      position: absolute;
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(122, 158, 142, 0.22) 0%, transparent 70%);
+      top: -120px;
+      right: -80px;
+      pointer-events: none;
+    }
+
+    .cta-banner h2 {
+      color: var(--color-white);
+      max-width: 640px;
+      margin: 0 auto 1rem;
+    }
+
+    .cta-banner p {
+      color: rgba(255, 255, 255, 0.84);
+      max-width: 540px;
+      margin: 0 auto 2.25rem;
+      font-size: 1.05rem;
+    }
+
+    /* ==========================================================================
+       SEÇÃO 8 — RODAPÉ
+       ========================================================================== */
+    .footer {
+      background-color: var(--color-petrol-dark);
+      color: rgba(255, 255, 255, 0.82);
+      padding: 4.5rem 0 2.5rem;
+      font-size: 0.92rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 1fr 0.9fr;
+      gap: 2.5rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .footer-brand h3 {
+      color: var(--color-white);
+      font-size: 1.65rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .footer-brand p {
+      color: rgba(255, 255, 255, 0.72);
+      max-width: 280px;
+      margin-top: 0.75rem;
+    }
+
+    .footer h4 {
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--color-sage);
+      margin-bottom: 1rem;
+    }
+
+    .footer-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .footer-list li {
+      color: rgba(255, 255, 255, 0.8);
+      line-height: 1.5;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 0.75rem;
+    }
+
+    .social-link {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: rgba(255, 255, 255, 0.08);
+      color: var(--color-white);
+      display: grid;
+      place-items: center;
+      transition: var(--transition);
+    }
+
+    .social-link:hover {
+      background-color: var(--color-sage);
+      transform: translateY(-2px);
+    }
+
+    .footer-bottom {
+      padding-top: 1.75rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1rem;
+      font-size: 0.82rem;
+      color: rgba(255, 255, 255, 0.62);
+    }
+
+    /* ==========================================================================
+       BOTÃO FLUTUANTE DE WHATSAPP
+       ========================================================================== */
+    .whatsapp-float {
+      position: fixed;
+      right: 1.5rem;
+      bottom: 1.5rem;
+      z-index: 999;
+      background-color: #1F8E5B;
+      color: var(--color-white);
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 12px 28px rgba(31, 142, 91, 0.38);
+      transition: var(--transition);
+    }
+
+    .whatsapp-float:hover,
+    .whatsapp-float:focus-visible {
+      transform: scale(1.07) translateY(-2px);
+      background-color: #19774C;
+      outline: none;
+    }
+
+    .whatsapp-float svg {
+      width: 30px;
+      height: 30px;
+      fill: currentColor;
+    }
+
+    /* ==========================================================================
+       RESPONSIVIDADE (TABLETS E CELULARES)
+       ========================================================================== */
+    @media (max-width: 992px) {
+      .hero-grid,
+      .about-grid,
+      .doctor-card {
+        grid-template-columns: 1fr;
+        gap: 2.75rem;
+      }
+
+      .hero-image-frame img {
+        height: 400px;
+      }
+
+      .hero-floating-badge {
+        left: 1rem;
+        bottom: 1rem;
+      }
+
+      .specialties-grid,
+      .steps-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .doctor-card {
+        padding: 2.25rem;
+      }
+
+      .doctor-photo {
+        max-width: 340px;
+      }
+
+      .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero {
+        padding: 2.25rem 0 4rem;
+      }
+
+      .brand-mark {
+        margin-bottom: 2rem;
+      }
+
+      .specialties-grid,
+      .steps-grid,
+      .pillars,
+      .space-grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .space-item.featured,
+      .space-stack .space-item {
+        height: 250px;
+      }
+
+      .cta-banner {
+        padding: 3rem 1.5rem;
+      }
+
+      .btn-whatsapp {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       SEÇÃO 1 — APRESENTAÇÃO PRINCIPAL (HERO)
+       Nota: Sem menu superior ou barra de navegação, conforme diretriz.
+       ======================================================================== -->
+  <header class="hero">
+    <div class="container">
+      <!-- Identidade da Clínica -->
+      <div class="brand-mark reveal">
+        <div class="brand-logo-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2v20M2 12h20" />
+          </svg>
+        </div>
+        <div>
+          <span class="brand-name">Clínica Vitta</span>
+          <span class="brand-tagline">Saúde e Bem-Estar</span>
+        </div>
+      </div>
+
+      <div class="hero-grid">
+        <div class="hero-content reveal">
+          <span class="eyebrow">Atendimento Particular Humanizado</span>
+          <h1>Cuidado médico pensado com tempo, escuta e precisão.</h1>
+          <p>
+            Na Clínica Vitta, cada consulta é conduzida com atenção individualizada em um ambiente sereno e acolhedor, dedicado à prevenção e ao acompanhamento integral da sua saúde.
+          </p>
+          <div class="hero-actions">
+            <a href="#" class="btn-whatsapp js-whatsapp-link" data-message="Olá! Gostaria de agendar uma consulta na Clínica Vitta." aria-label="Agendar consulta pelo WhatsApp">
+              <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.004 3.2c-7.06 0-12.8 5.74-12.8 12.8 0 2.256.59 4.458 1.71 6.4L3.1 29.02l6.79-1.78a12.74 12.74 0 0 0 6.114 1.56h.006c7.058 0 12.798-5.74 12.798-12.8 0-3.42-1.332-6.636-3.75-9.054A12.716 12.716 0 0 0 16.004 3.2zm0 23.43h-.004a10.61 10.61 0 0 1-5.41-1.482l-.388-.23-4.03 1.056 1.076-3.928-.252-.402a10.586 10.586 0 0 1-1.626-5.644c0-5.864 4.77-10.634 10.638-10.634 2.84 0 5.51 1.106 7.518 3.116a10.563 10.563 0 0 1 3.114 7.522c0 5.864-4.772 10.626-10.636 10.626zm5.834-7.964c-.32-.16-1.892-.934-2.186-1.04-.292-.106-.506-.16-.72.16-.212.32-.824 1.04-1.01 1.254-.186.212-.372.24-.692.08-.32-.16-1.35-.498-2.572-1.588-.95-.848-1.592-1.896-1.778-2.216-.186-.32-.02-.492.14-.652.144-.144.32-.374.48-.56.16-.186.212-.32.32-.534.106-.212.054-.4-.026-.56-.08-.16-.72-1.734-.986-2.374-.26-.624-.524-.54-.72-.55l-.614-.01c-.212 0-.56.08-.852.4-.294.32-1.12 1.094-1.12 2.668 0 1.574 1.146 3.094 1.306 3.308.16.212 2.256 3.444 5.466 4.83.764.33 1.36.526 1.824.674.766.244 1.464.21 2.016.128.614-.092 1.892-.774 2.158-1.52.266-.748.266-1.388.186-1.52-.08-.134-.292-.214-.612-.374z"/></svg>
+              Agendar pelo WhatsApp
+            </a>
+            <span class="hero-note"><span></span>Atendimento com hora marcada</span>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal">
+          <div class="hero-image-frame">
+            <img
+              src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1000&q=80"
+              alt="Ambiente moderno e iluminado da Clínica Vitta"
+              loading="eager"
+            />
+          </div>
+          <div class="hero-floating-badge">
+            <div class="hero-floating-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10" />
+                <polyline points="12 6 12 12 16 14" />
+              </svg>
+            </div>
+            <div>
+              <strong>Consultas sem pressa</strong>
+              <span>Pontualidade e escuta ativa</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ======================================================================
+         SEÇÃO 2 — SOBRE O CONSULTÓRIO
+         ====================================================================== -->
+    <section class="about" aria-labelledby="sobre-titulo">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-image-wrap reveal">
+            <div class="about-accent-box" aria-hidden="true"></div>
+            <img
+              src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=900&q=80"
+              alt="Recepção acolhedora com iluminação natural da Clínica Vitta"
+              loading="lazy"
+            />
+          </div>
+
+          <div class="about-text reveal">
+            <span class="eyebrow">Sobre o Consultório</span>
+            <h2 id="sobre-titulo">Uma nova experiência em atendimento médico particular.</h2>
+            <p>
+              A Clínica Vitta nasceu com o propósito de resgatar a relação próxima e transparente entre médico e paciente. Aqui, cada etapa do atendimento foi planejada para oferecer tranquilidade, privacidade e organização.
+            </p>
+            <p>
+              Nossa filosofia une rigor técnico, atualização científica constante e um olhar atento à rotina e às necessidades individuais de cada pessoa.
+            </p>
+
+            <div class="pillars">
+              <div class="pillar-item">
+                <div class="pillar-dot" aria-hidden="true">✓</div>
+                <div>
+                  <h3>Escuta Individualizada</h3>
+                  <p>Tempo dedicado para compreender seu histórico com calma.</p>
+                </div>
+              </div>
+              <div class="pillar-item">
+                <div class="pillar-dot" aria-hidden="true">✓</div>
+                <div>
+                  <h3>Pontualidade e Conforto</h3>
+                  <p>Agenda estruturada para evitar longas esperas na recepção.</p>
+                </div>
+              </div>
+              <div class="pillar-item">
+                <div class="pillar-dot" aria-hidden="true">✓</div>
+                <div>
+                  <h3>Visão Preventiva</h3>
+                  <p>Acompanhamento contínuo focado em qualidade de vida.</p>
+                </div>
+              </div>
+              <div class="pillar-item">
+                <div class="pillar-dot" aria-hidden="true">✓</div>
+                <div>
+                  <h3>Ambiente Acolhedor</h3>
+                  <p>Arquitetura pensada para transmitir calma e bem-estar.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SEÇÃO 3 — ESPECIALIDADES E ATENDIMENTOS
+         Nota: Estrutura modular em cards. Para adicionar, remover ou alterar
+         especialidades, basta duplicar ou editar um bloco <article class="specialty-card">.
+         ====================================================================== -->
+    <section class="specialties" aria-labelledby="especialidades-titulo">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Áreas de Atuação</span>
+          <h2 id="especialidades-titulo">Especialidades e Atendimentos</h2>
+          <p class="section-subtitle">
+            Cuidado integrado em diferentes fases da vida, com foco em diagnóstico preciso, prevenção e orientação clara.
+          </p>
+        </div>
+
+        <div class="specialties-grid">
+          <!-- Card 1: Clínica Médica -->
+          <article class="specialty-card reveal">
+            <div>
+              <div class="specialty-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3" />
+                  <path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4" />
+                  <circle cx="20" cy="10" r="2" />
+                </svg>
+              </div>
+              <h3>Clínica Médica</h3>
+              <p>Avaliação global da saúde, check-up preventivo, investigação diagnóstica e acompanhamento clínico contínuo.</p>
+            </div>
+          </article>
+
+          <!-- Card 2: Cardiologia -->
+          <article class="specialty-card reveal">
+            <div>
+              <div class="specialty-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+                  <path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27" />
+                </svg>
+              </div>
+              <h3>Cardiologia</h3>
+              <p>Prevenção cardiovascular, controle de pressão arterial, avaliação pré-operatória e acompanhamento para prática segura de atividades físicas.</p>
+            </div>
+          </article>
+
+          <!-- Card 3: Dermatologia -->
+          <article class="specialty-card reveal">
+            <div>
+              <div class="specialty-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+                  <path d="M19 3v4M21 5h-4" />
+                </svg>
+              </div>
+              <h3>Dermatologia</h3>
+              <p>Cuidados clínicos com a saúde da pele, cabelos e unhas, prevenção de lesões e orientações personalizadas de rotina dermatológica.</p>
+            </div>
+          </article>
+
+          <!-- Card 4: Ginecologia -->
+          <article class="specialty-card reveal">
+            <div>
+              <div class="specialty-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="8" r="6" />
+                  <path d="M12 14v8M9 19h6" />
+                </svg>
+              </div>
+              <h3>Ginecologia</h3>
+              <p>Acompanhamento preventivo da saúde da mulher em todas as fases da vida, com acolhimento, privacidade e orientação individual.</p>
+            </div>
+          </article>
+
+          <!-- Card 5: Pediatria -->
+          <article class="specialty-card reveal">
+            <div>
+              <div class="specialty-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z" />
+                  <path d="M8 14s1.5 2 4 2 4-2 4-2" />
+                  <line x1="9" y1="9" x2="9.01" y2="9" />
+                  <line x1="15" y1="9" x2="15.01" y2="9" />
+                </svg>
+              </div>
+              <h3>Pediatria</h3>
+              <p>Acompanhamento do crescimento e desenvolvimento infantil, puericultura, orientação familiar e cuidado preventivo contínuo.</p>
+            </div>
+          </article>
+
+          <!-- Card 6: Nutrição -->
+          <article class="specialty-card reveal">
+            <div>
+              <div class="specialty-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+                  <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+                </svg>
+              </div>
+              <h3>Nutrição</h3>
+              <p>Planejamento alimentar individualizado, reeducação nutricional e suporte clínico alinhado aos seus hábitos e objetivos de saúde.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SEÇÃO 4 — NOSSO PROFISSIONAL
+         Nota: Dados fictícios claramente sinalizados como demonstrativos.
+         ====================================================================== -->
+    <section class="doctor" aria-labelledby="profissional-titulo">
+      <div class="container">
+        <div class="doctor-card reveal">
+          <div class="doctor-photo">
+            <img
+              src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=800&q=80"
+              alt="Foto ilustrativa do Dr. Henrique Vasconcelos"
+              loading="lazy"
+            />
+          </div>
+
+          <div class="doctor-info">
+            <span class="eyebrow">Responsável Técnico (Demonstrativo)</span>
+            <h2 id="profissional-titulo">Dr. Henrique Vasconcelos</h2>
+            <span class="doctor-role">Clínica Médica e Medicina Preventiva</span>
+            <div class="doctor-crm">CRM/SP 000.000 — Registro Demonstrativo</div>
+            <p>
+              Com atuação pautada pela medicina baseada em evidências e pelo atendimento humanizado, dedica-se ao acompanhamento clínico integral, construindo planos de cuidado claros, individualizados e respeitosos com a rotina de cada paciente.
+            </p>
+            <a href="#" class="btn-whatsapp js-whatsapp-link" data-message="Olá! Gostaria de verificar horários de consulta com o Dr. Henrique Vasconcelos.">
+              <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.004 3.2c-7.06 0-12.8 5.74-12.8 12.8 0 2.256.59 4.458 1.71 6.4L3.1 29.02l6.79-1.78a12.74 12.74 0 0 0 6.114 1.56h.006c7.058 0 12.798-5.74 12.798-12.8 0-3.42-1.332-6.636-3.75-9.054A12.716 12.716 0 0 0 16.004 3.2zm0 23.43h-.004a10.61 10.61 0 0 1-5.41-1.482l-.388-.23-4.03 1.056 1.076-3.928-.252-.402a10.586 10.586 0 0 1-1.626-5.644c0-5.864 4.77-10.634 10.638-10.634 2.84 0 5.51 1.106 7.518 3.116a10.563 10.563 0 0 1 3.114 7.522c0 5.864-4.772 10.626-10.636 10.626zm5.834-7.964c-.32-.16-1.892-.934-2.186-1.04-.292-.106-.506-.16-.72.16-.212.32-.824 1.04-1.01 1.254-.186.212-.372.24-.692.08-.32-.16-1.35-.498-2.572-1.588-.95-.848-1.592-1.896-1.778-2.216-.186-.32-.02-.492.14-.652.144-.144.32-.374.48-.56.16-.186.212-.32.32-.534.106-.212.054-.4-.026-.56-.08-.16-.72-1.734-.986-2.374-.26-.624-.524-.54-.72-.55l-.614-.01c-.212 0-.56.08-.852.4-.294.32-1.12 1.094-1.12 2.668 0 1.574 1.146 3.094 1.306 3.308.16.212 2.256 3.444 5.466 4.83.764.33 1.36.526 1.824.674.766.244 1.464.21 2.016.128.614-.092 1.892-.774 2.158-1.52.266-.748.266-1.388.186-1.52-.08-.134-.292-.214-.612-.374z"/></svg>
+              Solicitar agendamento
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SEÇÃO 5 — NOSSO ESPAÇO (GALERIA DO CONSULTÓRIO)
+         ====================================================================== -->
+    <section class="space" aria-labelledby="espaco-titulo">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Infraestrutura</span>
+          <h2 id="espaco-titulo">Nosso Espaço</h2>
+          <p class="section-subtitle">
+            Ambientes projetados com iluminação suave, conforto acústico e privacidade para tornar sua visita tranquila desde a chegada.
+          </p>
+        </div>
+
+        <div class="space-grid reveal">
+          <figure class="space-item featured">
+            <img
+              src="https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=1000&q=80"
+              alt="Sala de atendimento clínico equipada e iluminada"
+              loading="lazy"
+            />
+            <figcaption class="space-caption">Sala de Atendimento</figcaption>
+          </figure>
+
+          <div class="space-stack">
+            <figure class="space-item">
+              <img
+                src="https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&fit=crop&w=800&q=80"
+                alt="Recepção ampla e organizada da Clínica Vitta"
+                loading="lazy"
+              />
+              <figcaption class="space-caption">Recepção Acolhedora</figcaption>
+            </figure>
+
+            <figure class="space-item">
+              <img
+                src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80"
+                alt="Ambiente confortável de espera com acabamento minimalista"
+                loading="lazy"
+              />
+              <figcaption class="space-caption">Ambiente Confortável</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SEÇÃO 6 — COMO AGENDAR (3 ETAPAS)
+         ====================================================================== -->
+    <section class="steps" aria-labelledby="agendar-titulo">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Agendamento Simples</span>
+          <h2 id="agendar-titulo">Como agendar sua consulta</h2>
+          <p class="section-subtitle">
+            Um processo direto e sem burocracia, com atendimento rápido pela nossa equipe de recepção.
+          </p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card reveal">
+            <div class="step-number">1</div>
+            <h3>Entre em contato</h3>
+            <p>Envie uma mensagem pelo WhatsApp informando a especialidade desejada ou sua necessidade de atendimento.</p>
+          </div>
+
+          <div class="step-card reveal">
+            <div class="step-number">2</div>
+            <h3>Escolha seu horário</h3>
+            <p>Nossa equipe apresentará as opções disponíveis para que você selecione o dia e o período mais convenientes.</p>
+          </div>
+
+          <div class="step-card reveal">
+            <div class="step-number">3</div>
+            <h3>Compareça à consulta</h3>
+            <p>Receba a confirmação com a localização do consultório e seja atendido com pontualidade e tranquilidade.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SEÇÃO 7 — CHAMADA FINAL
+         ====================================================================== -->
+    <section class="cta-final" aria-labelledby="cta-titulo">
+      <div class="container">
+        <div class="cta-banner reveal">
+          <h2 id="cta-titulo">Agende sua consulta com tranquilidade e atenção dedicada.</h2>
+          <p>
+            Nossa equipe está à disposição pelo WhatsApp para tirar dúvidas sobre especialidades, horários e orientações para sua visita.
+          </p>
+          <a href="#" class="btn-whatsapp btn-whatsapp-light js-whatsapp-link" data-message="Olá! Gostaria de falar com a equipe da Clínica Vitta para agendar uma consulta.">
+            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.004 3.2c-7.06 0-12.8 5.74-12.8 12.8 0 2.256.59 4.458 1.71 6.4L3.1 29.02l6.79-1.78a12.74 12.74 0 0 0 6.114 1.56h.006c7.058 0 12.798-5.74 12.798-12.8 0-3.42-1.332-6.636-3.75-9.054A12.716 12.716 0 0 0 16.004 3.2zm0 23.43h-.004a10.61 10.61 0 0 1-5.41-1.482l-.388-.23-4.03 1.056 1.076-3.928-.252-.402a10.586 10.586 0 0 1-1.626-5.644c0-5.864 4.77-10.634 10.638-10.634 2.84 0 5.51 1.106 7.518 3.116a10.563 10.563 0 0 1 3.114 7.522c0 5.864-4.772 10.626-10.636 10.626zm5.834-7.964c-.32-.16-1.892-.934-2.186-1.04-.292-.106-.506-.16-.72.16-.212.32-.824 1.04-1.01 1.254-.186.212-.372.24-.692.08-.32-.16-1.35-.498-2.572-1.588-.95-.848-1.592-1.896-1.778-2.216-.186-.32-.02-.492.14-.652.144-.144.32-.374.48-.56.16-.186.212-.32.32-.534.106-.212.054-.4-.026-.56-.08-.16-.72-1.734-.986-2.374-.26-.624-.524-.54-.72-.55l-.614-.01c-.212 0-.56.08-.852.4-.294.32-1.12 1.094-1.12 2.668 0 1.574 1.146 3.094 1.306 3.308.16.212 2.256 3.444 5.466 4.83.764.33 1.36.526 1.824.674.766.244 1.464.21 2.016.128.614-.092 1.892-.774 2.158-1.52.266-.748.266-1.388.186-1.52-.08-.134-.292-.214-.612-.374z"/></svg>
+            Conversar pelo WhatsApp
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       SEÇÃO 8 — RODAPÉ
+       ======================================================================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3>Clínica Vitta</h3>
+          <span class="brand-tagline" style="color: rgba(255,255,255,0.6);">Saúde e Bem-Estar</span>
+          <p>
+            Atendimento médico particular com foco em acolhimento, prevenção e respeito ao tempo de cada paciente.
+          </p>
+        </div>
+
+        <div>
+          <h4>Endereço e Contato</h4>
+          <ul class="footer-list">
+            <li>Av. das Acácias, 1450 — Sala 802<br />Jardim Europa — São Paulo/SP<br /><small>(Endereço demonstrativo)</small></li>
+            <li>Telefone: (11) 3000-0000</li>
+            <li>WhatsApp: (11) 90000-0000</li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Horário de Atendimento</h4>
+          <ul class="footer-list">
+            <li>Segunda a Sexta-feira<br />08h00 às 19h00</li>
+            <li>Sábados<br />08h00 às 13h00</li>
+            <li>Atendimento com hora marcada</li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Redes Sociais</h4>
+          <div class="social-links">
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Instagram demonstrativo da Clínica Vitta">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+              </svg>
+            </a>
+            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="LinkedIn demonstrativo da Clínica Vitta">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                <rect x="2" y="9" width="4" height="12" />
+                <circle cx="4" cy="4" r="2" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="current-year"></span> Clínica Vitta — Saúde e Bem-Estar. Projeto demonstrativo com dados fictícios.</span>
+        <span>Responsável Técnico Demonstrativo: Dr. Henrique Vasconcelos — CRM/SP 000.000</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Botão Flutuante de WhatsApp -->
+  <a
+    href="#"
+    class="whatsapp-float js-whatsapp-link"
+    data-message="Olá! Vim pelo site da Clínica Vitta e gostaria de agendar uma consulta."
+    aria-label="Iniciar conversa no WhatsApp com a Clínica Vitta"
+    title="Agendar pelo WhatsApp"
+  >
+    <svg viewBox="0 0 32 32" aria-hidden="true">
+      <path d="M16.004 3.2c-7.06 0-12.8 5.74-12.8 12.8 0 2.256.59 4.458 1.71 6.4L3.1 29.02l6.79-1.78a12.74 12.74 0 0 0 6.114 1.56h.006c7.058 0 12.798-5.74 12.798-12.8 0-3.42-1.332-6.636-3.75-9.054A12.716 12.716 0 0 0 16.004 3.2zm0 23.43h-.004a10.61 10.61 0 0 1-5.41-1.482l-.388-.23-4.03 1.056 1.076-3.928-.252-.402a10.586 10.586 0 0 1-1.626-5.644c0-5.864 4.77-10.634 10.638-10.634 2.84 0 5.51 1.106 7.518 3.116a10.563 10.563 0 0 1 3.114 7.522c0 5.864-4.772 10.626-10.636 10.626zm5.834-7.964c-.32-.16-1.892-.934-2.186-1.04-.292-.106-.506-.16-.72.16-.212.32-.824 1.04-1.01 1.254-.186.212-.372.24-.692.08-.32-.16-1.35-.498-2.572-1.588-.95-.848-1.592-1.896-1.778-2.216-.186-.32-.02-.492.14-.652.144-.144.32-.374.48-.56.16-.186.212-.32.32-.534.106-.212.054-.4-.026-.56-.08-.16-.72-1.734-.986-2.374-.26-.624-.524-.54-.72-.55l-.614-.01c-.212 0-.56.08-.852.4-.294.32-1.12 1.094-1.12 2.668 0 1.574 1.146 3.094 1.306 3.308.16.212 2.256 3.444 5.466 4.83.764.33 1.36.526 1.824.674.766.244 1.464.21 2.016.128.614-.092 1.892-.774 2.158-1.52.266-.748.266-1.388.186-1.52-.08-.134-.292-.214-.612-.374z"/>
+    </svg>
+  </a>
+
+  <!-- ========================================================================
+       JAVASCRIPT PURO (CONFIGURAÇÃO CENTRALIZADA DE WHATSAPP E ANIMAÇÕES)
+       ======================================================================== -->
+  <script>
+    (function () {
+      /**
+       * CONFIGURAÇÃO CENTRAL DA CLÍNICA
+       * Altere apenas o número abaixo (DDI + DDD + Número, somente dígitos)
+       * para atualizar automaticamente todos os botões de WhatsApp da página.
+       */
+      const CLINIC_CONFIG = {
+        whatsappNumber: "5511900000000", // Número fictício demonstrativo
+        defaultMessage: "Olá! Gostaria de agendar uma consulta na Clínica Vitta."
+      };
+
+      // Atualiza todos os botões e links com a classe .js-whatsapp-link
+      const whatsappLinks = document.querySelectorAll(".js-whatsapp-link");
+      whatsappLinks.forEach((link) => {
+        const customMessage = link.getAttribute("data-message") || CLINIC_CONFIG.defaultMessage;
+        const encodedMessage = encodeURIComponent(customMessage);
+        link.setAttribute("href", `https://wa.me/${CLINIC_CONFIG.whatsappNumber}?text=${encodedMessage}`);
+        link.setAttribute("target", "_blank");
+        link.setAttribute("rel", "noopener noreferrer");
+      });
+
+      // Atualiza o ano no rodapé automaticamente
+      const yearEl = document.getElementById("current-year");
+      if (yearEl) {
+        yearEl.textContent = new Date().getFullYear();
+      }
+
+      // Animação discreta ao rolar a página (IntersectionObserver)
+      const revealElements = document.querySelectorAll(".reveal");
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(
+          (entries, obs) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                obs.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: "0px 0px -30px 0px" }
+        );
+
+        revealElements.forEach((el) => observer.observe(el));
+      } else {
+        revealElements.forEach((el) => el.classList.add("is-visible"));
+      }
+    })();
+  </script>
+</body>
+</html>
